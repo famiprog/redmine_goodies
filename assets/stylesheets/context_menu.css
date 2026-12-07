@@ -1,0 +1,9 @@
+/* Context menu entries with a PNG icon (<a class="icon icon-..."> without svg).
+   Redmine 6 reduced the left padding of context menu links to 8px (its own icons are inline SVGs),
+   so the PNG background icon is drawn under the text. Give them room again, aligned with the other entries.
+   Scoped with :has(a.icon > svg): applies only when the core menu uses SVG icons (Redmine 6+),
+   so Redmine 5 keeps its own layout unchanged. */
+#context-menu:has(a.icon > svg) li > a.icon:not(.submenu):not(:has(svg)) {
+  padding-left: 28px;
+  background-position: 6px 50%;
+}
