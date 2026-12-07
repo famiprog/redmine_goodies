@@ -50,3 +50,11 @@ span.jstb_questions_macro {
         overflow-x: auto;
     }
 }
+/* The reply button (icon-comment, _questions_macro.html.erb) and the "answered" mark (icon-checked,
+   locale questions_system_answered_in) are empty <i class="icon icon-..."> elements.
+   Since Redmine 6, .icon is "display: inline-flex", so an empty element has height 0 and is invisible.
+   min-height has no effect on a plain inline element (Redmine 5), so this is safe for both. */
+.questions-macro i.icon {
+    min-height: 16px;
+    vertical-align: middle;
+}
