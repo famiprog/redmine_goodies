@@ -1,5 +1,9 @@
 ## Unreleased
 
+## v2.3.0
+
+* Redmine 6.0 compatibility
+
 ## v2.2.0
 
 * [QualityOfLifeTad/feature_warningPrivateNotes](_FEATUREBOOK/featurebook/QualityOfLifeTad.md#feature_warningPrivateNotes)

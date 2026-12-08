@@ -2,7 +2,7 @@ Redmine::Plugin.register :redmine_goodies do
     name 'Redmine Goodies'
     author 'famiprog'
     description 'For detailed documentation see the link below.'
-    version '2.2.0'
+    version '2.3.0'
     url 'https://github.com/famiprog/redmine_goodies'
     author_url 'https://github.com/famiprog'
 
