@@ -1,0 +1,8 @@
+/* Drag handles added by reorder.js (SVG "reorder" icon of Redmine).
+   Green, like the former PNG handle, and a gap so a negative value ("-99.00") doesn't look glued to the icon. */
+.sort-handle, .sort-handle-header {
+  margin-inline-end: 4px;
+}
+.sort-handle svg.icon-svg, .sort-handle-header svg.icon-svg {
+  stroke: #3d8b37;
+}

@@ -5,9 +5,6 @@
 <% end %>
 
 <% content_for :header_tags do %>
-    <%# Context menu entries with PNG icons, Redmine 6 layout (see the css) %>
-    <%= stylesheet_link_tag 'context_menu', :plugin => 'redmine_goodies' %>
-
     <%# ============= Register macros  ============= %>
     <%= stylesheet_link_tag 'collapsible_images', :plugin => 'redmine_goodies' %>
     <%= javascript_include_tag 'collapsible_images', :plugin => 'redmine_goodies' %>
@@ -59,7 +56,8 @@
     });
     
     function getTranslationForAnsweredIn(answerNoteId) {
-        const translation = "<%= l(:questions_system_answered_in).html_safe %>"
+        // the empty <i class="icon icon-checked"> of the translation gets the SVG icon
+        const translation = "<%= l(:questions_system_answered_in).sub('></i>', ">#{j sprite_icon('checked')}</i>").html_safe %>"
         return translation.replaceAll("undefined", answerNoteId);
     }
 <% end %>

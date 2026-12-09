@@ -19,7 +19,8 @@
 
 <% if User.current.allowed_to?(:edit_issues, @projects || @project) %>
   <li class="folder">
-    <a href="#" class="submenu icon icon-edit"><%= l(:quick_edit_modal_title) %></a>
+    <a href="#" class="submenu"><%= l(:quick_edit_modal_title) %></a>
+    <span class="icon-only"><%= sprite_icon('angle-right', rtl: true) %></span>
     <ul>
       <% if fields_to_edit.present? %>
         <% fields_to_edit.each do |item| %>
@@ -41,23 +42,24 @@
         <% end %>
       <% else %>
         <li>
-          <span class="icon icon-warning"><%= l(:quick_edit_no_fields_configured) %></span>
+          <span class="icon icon-warning"><%= sprite_icon('warning', l(:quick_edit_no_fields_configured)) %></span>
         </li>
       <% end %>
     </ul>
   </li>
   <li class="folder">
-    <a href="#" class="submenu icon icon-edit"><%= Redmine::Plugin.find(:redmine_goodies).name %></a>
+    <a href="#" class="submenu"><%= Redmine::Plugin.find(:redmine_goodies).name %></a>
+    <span class="icon-only"><%= sprite_icon('angle-right', rtl: true) %></span>
     <ul>
       <li>
       <%= link_to '#', 
             id: 'redmine-goodies-reorder-activate-link', 
             class: 'icon icon-sort-handle' do %>
-        <%= l(:settings_reorder_title) %><br />(CTRL + ALT + R)
+        <%= sprite_icon('reorder', safe_join([l(:settings_reorder_title), tag.br, '(CTRL + ALT + R)'])) %>
       <% end %>
       </li>
       <li>
-        <%= link_to l(:reorder_recalculate_context_menu), '#',
+        <%= link_to sprite_icon('reorder', l(:reorder_recalculate_context_menu)), '#',
               id: 'redmine-goodies-recalculate-link',
               class: 'icon icon-sort-handle',
               data: {

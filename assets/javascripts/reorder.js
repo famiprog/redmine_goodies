@@ -303,7 +303,8 @@ if (typeof jQuery !== 'undefined') {
                 if ($th.find('.sort-handle-header').length === 0) {
                     var $headerHandle = $('<span>', {
                         'class': 'icon-only icon-sort-handle sort-handle-header',
-                        'title': reorderI18n.headerSupportsReorder || 'This column supports drag-to-reorder'
+                        'title': reorderI18n.headerSupportsReorder || 'This column supports drag-to-reorder',
+                        'html': reorderSettings.sortHandleIcon || ''
                     });
                     $th.prepend($headerHandle);
                 }
@@ -347,10 +348,10 @@ if (typeof jQuery !== 'undefined') {
 
                     var $handle = $('<span>', {
                         'class': 'icon-only icon-sort-handle sort-handle',
-                        'title': reorderI18n.dragToReorder || 'Drag to reorder'
+                        'title': reorderI18n.dragToReorder || 'Drag to reorder',
+                        'html': reorderSettings.sortHandleIcon || ''
                     });
-                    // Empty span: the green icon comes from the icon-sort-handle CSS class.
-                    // No text content inside — that was what caused clipping.
+                    // Only the SVG icon inside (no text content — that was what caused clipping).
                     $cell.prepend($handle);
                 });
             });
