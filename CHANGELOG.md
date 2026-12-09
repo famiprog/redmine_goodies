@@ -1,5 +1,9 @@
 ## Unreleased
 
+## v2.4.0
+
+* Redmine 7.0 compatibility
+
 ## v2.3.0
 
 * Redmine 6.0 compatibility
